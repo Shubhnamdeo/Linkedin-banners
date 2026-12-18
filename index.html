@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Banner Generator — Developer &amp; Designer Cover Studio (1584×396)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <div class="topbar">
+      <div>
+        <div class="title-row">
+          <h1>Banner Generator</h1>
+          <span class="counter-pill" title="Total banners generated">
+            <span class="counter-dot"></span>
+            <span id="bannerCount">128</span> banners generated
+          </span>
+        </div>
+        <p>11 developer &amp; designer layouts × 12 color palettes • Export PNG, JPG, WebP, or PDF (1584×396).</p>
+      </div>
+      <div class="actions">
+        <label class="upload-label" for="avatarUpload">Upload Avatar</label>
+        <input id="avatarUpload" type="file" accept="image/*" hidden />
+        <button id="btnAvatarGuide" class="active">Safe-Zone Guide</button>
+        <button id="btnReset">Reset</button>
+        <div class="export-group">
+          <select id="exportFormat" aria-label="Export format">
+            <option value="png">PNG</option>
+            <option value="jpg">JPG</option>
+            <option value="webp">WebP</option>
+            <option value="pdf">PDF</option>
+          </select>
+          <button id="btnDownload" class="primary">Download</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="preview-card">
+      <div class="canvas-wrap">
+        <canvas id="bannerCanvas" width="1584" height="396"></canvas>
+        <div class="avatar-guide" id="avatarGuide"><span>LinkedIn<br />Avatar</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row-group">
+        <span class="row-label">Presets:</span>
+        <button data-preset="sde" class="preset-btn active">Software Engineer</button>
+        <button data-preset="salesforce" class="preset-btn">Salesforce Dev</button>
+        <button data-preset="ai" class="preset-btn">GenAI Engineer</button>
+        <button data-preset="designer" class="preset-btn">UI/UX Designer</button>
+      </div>
+
+      <div class="row-group">
+        <span class="row-label">Layouts:</span>
+        <button data-style="manifesto" class="style-btn active">1. Manifesto</button>
+        <button data-style="terminal" class="style-btn">2. Terminal CLI</button>
+        <button data-style="bento" class="style-btn">3. Bento Grid</button>
+        <button data-style="swiss" class="style-btn">4. Swiss Minimal</button>
+        <button data-style="editorial" class="style-btn">5. Editorial Serif</button>
+        <button data-style="aurora" class="style-btn">6. Aurora Glass</button>
+        <button data-style="bauhaus" class="style-btn">7. Geometric Bauhaus</button>
+        <button data-style="split" class="style-btn">8. Split Hero</button>
+        <button data-style="blueprint" class="style-btn">9. Blueprint</button>
+        <button data-style="glass" class="style-btn">10. Glass Stack</button>
+        <button data-style="editor" class="style-btn">11. Code Editor</button>
+      </div>
+
+      <div class="row-group">
+        <span class="row-label">Colors:</span>
+        <button data-theme="light" class="theme-btn active"><span class="swatch" style="background:#fafaf9;"></span>Warm Paper</button>
+        <button data-theme="dark" class="theme-btn"><span class="swatch" style="background:#0a0a0b;"></span>Editorial Carbon</button>
+        <button data-theme="salesforce" class="theme-btn"><span class="swatch" style="background:#0176d3;"></span>Salesforce Cloud</button>
+        <button data-theme="emerald" class="theme-btn"><span class="swatch" style="background:#10b981;"></span>Midnight Emerald</button>
+        <button data-theme="nordic" class="theme-btn"><span class="swatch" style="background:#0284c7;"></span>Nordic Sky</button>
+        <button data-theme="espresso" class="theme-btn"><span class="swatch" style="background:#e07a5f;"></span>Espresso Bronze</button>
+        <button data-theme="cyber" class="theme-btn"><span class="swatch" style="background:#7c3aed;"></span>Cyber Violet</button>
+        <button data-theme="crimson" class="theme-btn"><span class="swatch" style="background:#f43f5e;"></span>Crimson Slate</button>
+        <button data-theme="amber" class="theme-btn"><span class="swatch" style="background:#f59e0b;"></span>Solar Amber</button>
+        <button data-theme="mint" class="theme-btn"><span class="swatch" style="background:#0d9488;"></span>Mint Studio</button>
+        <button data-theme="lavender" class="theme-btn"><span class="swatch" style="background:#6d28d9;"></span>Soft Lavender</button>
+        <button data-theme="ocean" class="theme-btn"><span class="swatch" style="background:#06b6d4;"></span>Deep Ocean</button>
+      </div>
+
+      <div class="row-group">
+        <span class="row-label">Content Size:</span>
+        <input id="inpScale" type="range" min="0.50" max="1.40" step="0.01" value="1" style="width:200px; accent-color:#2563eb; cursor:pointer;" />
+        <span id="scaleVal" style="font-size:13px; font-weight:600; min-width:44px;">100%</span>
+        <button id="btnAlignCenter" class="style-btn" style="margin-left:8px;">Align: Center</button>
+      </div>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="inpName">Full Name</label>
+          <input id="inpName" type="text" value="Shubh Namdeo" />
+        </div>
+        <div class="field">
+          <label for="inpRole">Role / Title</label>
+          <input id="inpRole" type="text" value="SOFTWARE ENGINEER" />
+        </div>
+        <div class="field">
+          <label for="inpHeadline">Main Headline</label>
+          <input id="inpHeadline" type="text" value="Architecting Systems. Shipping AI." />
+        </div>
+        <div class="field">
+          <label for="inpSubline">Subtitle / Focus</label>
+          <input id="inpSubline" type="text" value="Building resilient backend APIs, Salesforce CRM workflows & production GenAI." />
+        </div>
+        <div class="field">
+          <label for="inpStack">Tech Stack (comma-separated, max 6)</label>
+          <input id="inpStack" type="text" value="Python, Node.js, Salesforce, AWS, MongoDB, GenAI" />
+        </div>
+        <div class="field">
+          <label for="inpQuote">Quote / Highlight</label>
+          <input id="inpQuote" type="text" value="Build with intent. Solve with empathy." />
+        </div>
+        <div class="field">
+          <label for="inpSite">Portfolio / Website</label>
+          <input id="inpSite" type="text" value="shubh15.is-a.dev" />
+        </div>
+        <div class="field">
+          <label for="inpBadge">Badge / Metrics (Bento)</label>
+          <input id="inpBadge" type="text" value="19+ Certs" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
