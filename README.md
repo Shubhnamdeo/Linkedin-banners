@@ -4,7 +4,7 @@
 
 **Design crisp, high-impact `1584 × 396` LinkedIn profile banners right in your browser — zero signup, zero watermark, zero dependencies.**
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-2563eb?style=for-the-badge&logo=githubpages&logoColor=white)](https://shubhnamdeo.github.io/linkedin-banners/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-2563eb?style=for-the-badge&logo=githubpages&logoColor=white)](https://shubhnamdeo.github.io/Linkedin-banners/)
 [![Export](https://img.shields.io/badge/Export-PNG%20|%20JPG%20|%20WebP%20|%20PDF-10b981?style=for-the-badge)](#export-formats)
 [![Layouts](https://img.shields.io/badge/Layouts-11%20Styles-7c3aed?style=for-the-badge)](#11-layouts)
 [![Palettes](https://img.shields.io/badge/Palettes-12%20Themes-f59e0b?style=for-the-badge)](#12-color-palettes)
@@ -87,8 +87,8 @@ No build step, no `npm install` required.
 ### Option 1 — Open directly
 1. Clone the repository:
    ```bash
-   git clone https://github.com/Shubhnamdeo/linkedin-banners.git
-   cd linkedin-banners
+   git clone https://github.com/Shubhnamdeo/Linkedin-banners.git
+   cd Linkedin-banners
    ```
 2. Open `index.html` in any modern browser.
 
